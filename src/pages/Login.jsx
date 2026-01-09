@@ -19,10 +19,13 @@ export default function Login() {
       setLoading(true);
       setError("");
 
-      const res = await axios.post("http://localhost:5000/api/auth/login", {
-        email,
-        password,
-      });
+      const res = await axios.post(
+        `${import.meta.env.VITE_API_URL}/api/auth/login`,
+        {
+          email,
+          password,
+        }
+      );
 
       // ✅ Save token
       localStorage.setItem("token", res.data.token);
@@ -30,6 +33,7 @@ export default function Login() {
       // ✅ Redirect to dashboard
       navigate("/dashboard");
     } catch (err) {
+      console.error(err);
       setError(err.response?.data?.message || "Login failed");
     } finally {
       setLoading(false);
