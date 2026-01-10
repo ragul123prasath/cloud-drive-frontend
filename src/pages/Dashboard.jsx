@@ -15,6 +15,8 @@ export default function Dashboard() {
   // 🔁 drive | recent | trash
   const [currentView, setCurrentView] = useState("drive");
 
+  const API = import.meta.env.VITE_API_URL;
+
   // ===============================
   // 📂 FETCH FILES
   // ===============================
@@ -22,20 +24,20 @@ export default function Dashboard() {
     try {
       const token = localStorage.getItem("token");
 
-      let url = "http://localhost:5000/api/files";
+      let url = `${API}/api/files`;
 
       // 🗑 TRASH VIEW
       if (currentView === "trash") {
-        url = "http://localhost:5000/api/files/trash";
+        url = `${API}/api/files/trash`;
       }
       // 🕒 RECENT VIEW
       else if (currentView === "recent") {
-        url = "http://localhost:5000/api/files?recent=true";
+        url = `${API}/api/files?recent=true`;
       }
       // 📁 DRIVE VIEW (FOLDER)
       else {
         if (currentFolder) {
-          url = `http://localhost:5000/api/files?folderId=${currentFolder}`;
+          url = `${API}/api/files?folderId=${currentFolder}`;
         }
       }
 
@@ -66,7 +68,7 @@ export default function Dashboard() {
     try {
       const token = localStorage.getItem("token");
 
-      const res = await fetch("http://localhost:5000/api/files/folder", {
+      const res = await fetch(`${API}/api/files/folder`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
